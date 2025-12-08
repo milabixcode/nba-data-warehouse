@@ -21,6 +21,36 @@ Um glossário com termos e definições utilizados no projeto se encontra em [gl
 - Credenciais do Google Cloud Platform configuradas para acesso ao BigQuery
 - Arquivos CSV na pasta `database/csv/`
 
+### Configuração do BigQuery
+
+Antes de executar o ETL, é necessário ajustar o projeto do BigQuery no arquivo de configuração.
+
+#### Ajustar configurações no arquivo `etl/config.py`
+
+Edite o arquivo `etl/config.py` e ajuste as seguintes variáveis conforme o seu projeto:
+
+```python
+# ============================================================================
+# CONFIGURAÇÕES DO BIGQUERY
+# ============================================================================
+
+PROJECT_ID = "seu-projeto-id-aqui"  # ID do seu projeto no Google Cloud
+DATASET_ID = "nba_dw"                # Nome do dataset (pode manter ou alterar)
+LOCATION = "US"                      # Região do BigQuery (US, EU, etc.)
+```
+
+**Como encontrar o PROJECT_ID:**
+- No [Google Cloud Console](https://console.cloud.google.com/), o PROJECT_ID aparece no topo da página ao lado do nome do projeto
+- Ou vá em **IAM & Admin** > **Settings** e copie o **Project ID**
+
+**Exemplo:**
+Se o seu projeto se chama "Meu Projeto NBA" e o ID é "meu-projeto-nba-123456", altere:
+```python
+PROJECT_ID = "meu-projeto-nba-123456"
+```
+
+**Nota:** O `DATASET_ID` será criado automaticamente se não existir. A `LOCATION` deve corresponder à região onde você deseja armazenar os dados (padrão: "US").
+
 ### Comandos Make
 
 O projeto inclui um Makefile com comandos úteis para gerenciar o Data Warehouse:
@@ -73,6 +103,28 @@ make help
    ```bash
    make rodar-etl    # Reexecuta o ETL (trunca e recarrega tudo)
    ```
+
+### Visualizar tabelas no BigQuery
+
+Após popular as tabelas com dados, você pode visualizá-las no BigQuery:
+
+#### Console Web do BigQuery
+
+1. Acesse o [Console do BigQuery](https://console.cloud.google.com/bigquery)
+2. No painel esquerdo, navegue até o projeto configurado no `etl/config.py` (variável `PROJECT_ID`)
+3. Expanda o dataset configurado no `etl/config.py` (variável `DATASET_ID`, padrão: `nba_dw`)
+4. Você verá todas as tabelas criadas:
+   - **Tabelas dimensionais:**
+     - `dim_data`
+     - `dim_jogador`
+     - `dim_time`
+     - `dim_tipo_jogo`
+   - **Tabela fato:**
+     - `fato_jogo`
+5. Clique em qualquer tabela para visualizar:
+   - **Aba "Schema"**: Estrutura da tabela (colunas, tipos, descrições)
+   - **Aba "Preview"**: Visualização dos primeiros registros
+   - **Aba "Details"**: Informações sobre a tabela (número de linhas, tamanho, etc.)
 
 ## Autor
 
