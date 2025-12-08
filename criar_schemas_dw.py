@@ -83,11 +83,6 @@ def criar_tabela(client, table_id, schema, description, partition_field=None, cl
         print(f"  ✗ Erro ao criar tabela '{table_id.split('.')[-1]}': {e}")
         return False
 
-
-# ============================================================================
-# FUNÇÕES DE CRIAÇÃO DE TABELAS
-# ============================================================================
-
 def criar_dim_tipo_jogo(client, project_id, dataset_id):
     """Cria a dimensão dim_tipo_jogo"""
     table_id = f"{project_id}.{dataset_id}.dim_tipo_jogo"
@@ -263,11 +258,6 @@ def criar_fato_jogos(client, project_id, dataset_id):
         partition_field=partition_field,
         cluster_fields=cluster_fields
     )
-
-
-# ============================================================================
-# FUNÇÃO PRINCIPAL
-# ============================================================================
 
 def main():
     """Função principal que orquestra a criação de todas as tabelas"""
